@@ -511,10 +511,24 @@
       transform: scale(1.05);
     }
 
-    .cal-day.selected {
+.cal-day.selected {
       background: var(--accent-taupe-hover);
       border-color: #fff;
       font-weight: 600;
+    }
+
+    /* Tampilan otomatis untuk tanggal yang sudah penuh */
+    .cal-day.booked {
+      background: #181513;
+      color: #57534e;
+      text-decoration: line-through;
+      cursor: not-allowed;
+      border-color: transparent;
+    }
+
+    .cal-day.booked:hover {
+      background: #181513;
+      transform: none;
     }
 
     .calendar-status {
@@ -1164,12 +1178,12 @@
       window.open(WHATSAPP_URL, "_blank", "noopener,noreferrer");
     }
 
-    // Kalender Interaktif (Semua Tanggal Tersedia Setiap Hari)
+// Kalender Interaktif — Cukup tulis angka tanggal yang sudah penuh di dalam booked: [ ]
     const months = [
-      { name: "Desember 2026", days: 31 },
-      { name: "Januari 2027", days: 31 },
-      { name: "Februari 2027", days: 28 },
-      { name: "Maret 2027", days: 31 }
+      { name: "Desember 2026", days: 31, booked: [] }, // Contoh jika tgl 12 & 25 penuh: booked: [12, 25]
+      { name: "Januari 2027", days: 31, booked: [] },
+      { name: "Februari 2027", days: 28, booked: [] },
+      { name: "Maret 2027", days: 31, booked: [] }
     ];
     let currentMonthIndex = 0;
 
@@ -1186,19 +1200,26 @@
         const dayBtn = document.createElement("div");
         dayBtn.className = "cal-day";
         dayBtn.textContent = d;
-        dayBtn.title = "Tersedia";
 
-        dayBtn.addEventListener("click", () => {
-          document.querySelectorAll(".cal-day").forEach(el => el.classList.remove("selected"));
-          dayBtn.classList.add("selected");
-          const dateStr = `${d} ${month.name}`;
-          calendarStatus.innerHTML = `Jadwal <strong>${dateStr}</strong> tersedia! Silakan <a href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer">hubungi WhatsApp kami</a> atau <a href="#contact">lihat bagian Contact</a> untuk reservasi jam.`;
-        });
+        if (month.booked.includes(d)) {
+          dayBtn.classList.add("booked");
+          dayBtn.title = "Jadwal sudah penuh";
+          dayBtn.addEventListener("click", () => {
+            calendarStatus.innerHTML = `Maaf, tanggal <strong>${d} ${month.name}</strong> sudah penuh (Booked). Silakan pilih tanggal lain atau <a href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer">tanyakan slot cadangan via WA</a>.`;
+          });
+        } else {
+          dayBtn.title = "Tersedia";
+          dayBtn.addEventListener("click", () => {
+            document.querySelectorAll(".cal-day").forEach(el => el.classList.remove("selected"));
+            dayBtn.classList.add("selected");
+            const dateStr = `${d} ${month.name}`;
+            calendarStatus.innerHTML = `Jadwal <strong>${dateStr}</strong> tersedia! Silakan <a href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer">hubungi WhatsApp kami</a> atau <a href="#contact">lihat bagian Contact</a> untuk reservasi jam.`;
+          });
+        }
 
         calendarGrid.appendChild(dayBtn);
       }
     }
-
     document.getElementById("prev-month").addEventListener("click", () => {
       currentMonthIndex = (currentMonthIndex - 1 + months.length) % months.length;
       renderCalendar();

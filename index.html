@@ -2,7 +2,7 @@
 <html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>AZIZIVISUALS. — Capturing Moments, Creating Memories</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,32 +28,40 @@
       font-family: 'Montserrat', sans-serif;
     }
 
+    html,
     body {
       background-color: var(--bg-dark);
       color: var(--text-primary);
       overflow-x: hidden;
+      width: 100%;
+      max-width: 100vw;
       line-height: 1.6;
       position: relative;
     }
 
-    /* Efek Sorotan Cahaya Diagonal */
+    .page-wrapper {
+      width: 100%;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Efek Sorotan Cahaya Diagonal Menyatu Mulus */
     .ambient-light {
       position: fixed;
-      top: -20%;
-      left: -10%;
-      width: 140%;
-      height: 100vh;
-      background: linear-gradient(125deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 35%, transparent 65%);
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 45%, transparent 80%);
       pointer-events: none;
       z-index: 0;
     }
 
-    /* Watermark Logo Latar Belakang */
+    /* Watermark Logo Latar Belakang (Setengah & Samar) */
     .watermark-logo {
       position: absolute;
-      width: 560px;
+      width: 520px;
       height: auto;
-      opacity: 0.06;
+      opacity: 0.03;
       mix-blend-mode: screen;
       user-select: none;
       pointer-events: none;
@@ -61,7 +69,7 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 0 24px;
       position: relative;
@@ -83,37 +91,40 @@
     /* Navbar Pill */
     header {
       position: sticky;
-      top: 18px;
+      top: 16px;
       z-index: 100;
       display: flex;
       justify-content: center;
-      padding: 0 16px;
+      padding: 0 12px;
+      width: 100%;
     }
 
     nav {
-      background: rgba(24, 22, 20, 0.85);
+      background: rgba(24, 22, 20, 0.88);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border-subtle);
-      padding: 8px 12px;
+      padding: 7px 10px;
       border-radius: 50px;
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 6px;
       justify-content: center;
+      align-items: center;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      max-width: 100%;
     }
 
     .nav-btn {
       background: #23201e;
       color: var(--text-secondary);
       border: 1px solid transparent;
-      padding: 8px 20px;
+      padding: 8px 18px;
       border-radius: 30px;
       font-size: 0.82rem;
       font-weight: 500;
       cursor: pointer;
       text-decoration: none;
+      white-space: nowrap;
       transition: var(--transition-smooth);
     }
 
@@ -131,7 +142,7 @@
     /* Hero Section */
     .hero {
       text-align: center;
-      padding: 100px 0 80px;
+      padding: 90px 0 70px;
       position: relative;
     }
 
@@ -144,7 +155,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.9rem, 4.5vw, 3.1rem);
+      font-size: clamp(1.75rem, 4.5vw, 3.1rem);
       font-weight: 300;
       letter-spacing: 1.5px;
       line-height: 1.25;
@@ -157,12 +168,12 @@
       letter-spacing: 2.5px;
       color: var(--text-secondary);
       text-transform: uppercase;
-      margin-bottom: 36px;
+      margin-bottom: 34px;
     }
 
     .hero-actions {
       display: flex;
-      gap: 14px;
+      gap: 12px;
       justify-content: center;
       flex-wrap: wrap;
     }
@@ -170,7 +181,7 @@
     .btn-primary {
       background: var(--accent-taupe);
       color: #fff;
-      padding: 12px 28px;
+      padding: 12px 26px;
       border-radius: 30px;
       font-size: 0.85rem;
       font-weight: 500;
@@ -189,7 +200,7 @@
     .btn-secondary {
       background: #1c1917;
       color: var(--text-primary);
-      padding: 12px 28px;
+      padding: 12px 26px;
       border-radius: 30px;
       font-size: 0.85rem;
       font-weight: 500;
@@ -206,7 +217,7 @@
 
     /* About / Intro Section */
     .about-section {
-      padding: 60px 0 90px;
+      padding: 50px 0 80px;
       display: grid;
       grid-template-columns: 260px 1fr;
       gap: 44px;
@@ -237,11 +248,11 @@
     }
 
     .about-text h2 {
-      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-size: clamp(1.35rem, 3vw, 2rem);
       font-weight: 300;
       letter-spacing: 1px;
       line-height: 1.3;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       text-transform: uppercase;
     }
 
@@ -255,11 +266,11 @@
     /* Section Title General */
     .section-header {
       text-align: center;
-      margin-bottom: 42px;
+      margin-bottom: 38px;
     }
 
     .section-header h2 {
-      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      font-size: clamp(1.5rem, 3.5vw, 2.3rem);
       font-weight: 300;
       letter-spacing: 2px;
       text-transform: uppercase;
@@ -306,7 +317,7 @@
       display: flex;
       flex-direction: column;
       gap: 32px;
-      max-height: 2000px;
+      max-height: 2400px;
       opacity: 1;
       overflow: hidden;
       transition: max-height 0.6s ease, opacity 0.45s ease, transform 0.45s ease;
@@ -322,7 +333,7 @@
     .package-block {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
     .package-block.align-right {
@@ -332,9 +343,9 @@
     .package-pill {
       background: var(--accent-pill);
       color: var(--text-primary);
-      padding: 7px 22px;
+      padding: 9px 26px;
       border-radius: 30px;
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 600;
       width: fit-content;
       border: 1px solid var(--border-subtle);
@@ -342,22 +353,22 @@
 
     .package-row {
       display: grid;
-      grid-template-columns: 1fr 290px;
-      gap: 22px;
+      grid-template-columns: 1fr 280px;
+      gap: 20px;
       width: 100%;
       cursor: pointer;
     }
 
     .package-block.align-right .package-row {
-      grid-template-columns: 290px 1fr;
+      grid-template-columns: 280px 1fr;
     }
 
     .benefit-card,
     .price-card {
       background: linear-gradient(145deg, #161412, #0f0e0d);
       border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 34px 36px;
+      border-radius: 20px;
+      padding: 32px 34px;
       transition: var(--transition-smooth);
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
     }
@@ -372,9 +383,9 @@
     }
 
     .benefit-card h4 {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 600;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       color: var(--text-primary);
     }
 
@@ -382,11 +393,11 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .benefit-card li {
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       color: var(--text-secondary);
       display: flex;
       align-items: center;
@@ -397,7 +408,7 @@
       content: "•";
       color: var(--accent-taupe);
       font-weight: bold;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
     }
 
     .price-card {
@@ -409,14 +420,14 @@
     }
 
     .price-card .amount {
-      font-size: clamp(2.6rem, 5vw, 3.6rem);
+      font-size: clamp(2.4rem, 4.5vw, 3.4rem);
       font-weight: 700;
       letter-spacing: 1.5px;
       color: #fff;
     }
 
     .price-card .book-hint {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--accent-taupe-hover);
       margin-top: 8px;
       opacity: 0.9;
@@ -424,14 +435,14 @@
 
     /* CHECK AVAILABILITY SECTION */
     .schedule-section {
-      padding: 80px 0;
+      padding: 70px 0;
     }
 
     .calendar-box {
       background: #1c1815;
       border: 1px solid var(--border-subtle);
       border-radius: 22px;
-      padding: 28px;
+      padding: 24px;
       max-width: 720px;
       margin: 0 auto;
       box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
@@ -440,7 +451,7 @@
     .calendar-inner {
       background: #141210;
       border-radius: 16px;
-      padding: 22px;
+      padding: 18px;
       border: 1px solid var(--border-subtle);
     }
 
@@ -448,7 +459,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .calendar-header h3 {
@@ -480,20 +491,19 @@
     .calendar-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 8px;
+      gap: 6px;
     }
 
     .cal-day {
       background: #2b241f;
       color: var(--text-primary);
-      padding: 12px 0;
+      padding: 11px 0;
       text-align: center;
       border-radius: 8px;
       font-size: 0.82rem;
       cursor: pointer;
       border: 1px solid transparent;
       transition: var(--transition-smooth);
-      position: relative;
     }
 
     .cal-day:hover {
@@ -508,7 +518,7 @@
     }
 
     .calendar-status {
-      margin-top: 18px;
+      margin-top: 16px;
       text-align: center;
       font-size: 0.84rem;
       color: var(--text-secondary);
@@ -523,14 +533,14 @@
 
     /* PORTFOLIO SECTION (SLIDESHOW DENGAN PREVIEW KANAN) */
     .portfolio-section {
-      padding: 80px 0;
+      padding: 70px 0;
     }
 
     .portfolio-box {
       background: #1c1815;
       border: 1px solid var(--border-subtle);
       border-radius: 22px;
-      padding: 32px 24px 28px;
+      padding: 28px 20px 24px;
       max-width: 780px;
       margin: 0 auto;
       position: relative;
@@ -540,7 +550,7 @@
       display: flex;
       justify-content: center;
       gap: 12px;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .tab-btn {
@@ -566,21 +576,20 @@
       align-items: center;
     }
 
-    /* Track horizontal dengan peek preview di sebelah kanan */
     .portfolio-track {
       display: flex;
-      gap: 18px;
+      gap: 16px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
       padding: 4px 18% 12px 4px;
-      scrollbar-width: none; /* Firefox */
-      -ms-overflow-style: none; /* IE/Edge */
+      scrollbar-width: none;
+      -ms-overflow-style: none;
       width: 100%;
     }
 
     .portfolio-track::-webkit-scrollbar {
-      display: none; /* Chrome/Safari */
+      display: none;
     }
 
     .portfolio-slide {
@@ -609,21 +618,31 @@
       bottom: 0;
       left: 0;
       right: 0;
-      padding: 18px 20px;
-      background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
+      padding: 16px 18px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
       color: #fff;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
     }
 
+    .caption-title {
+      line-height: 1.35;
+      text-align: left;
+    }
+
+    /* Angka halaman foto sejajar (tidak turun ke bawah) */
     .slide-counter {
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-      background: rgba(0, 0, 0, 0.55);
-      padding: 3px 10px;
+      font-size: 0.74rem;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(4px);
+      padding: 4px 10px;
       border-radius: 20px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     /* Tombol Geser Kiri & Kanan */
@@ -631,13 +650,13 @@
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: rgba(24, 21, 19, 0.88);
       color: #fff;
       border: 1px solid var(--accent-taupe);
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       cursor: pointer;
       z-index: 10;
       display: flex;
@@ -653,23 +672,23 @@
     }
 
     .slide-arrow.prev {
-      left: 10px;
+      left: 8px;
     }
 
     .slide-arrow.next {
-      right: 10px;
+      right: 8px;
     }
 
     .slide-hint {
       text-align: center;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--text-secondary);
       margin-top: 10px;
     }
 
     /* CONTACT SECTION */
     .contact-section {
-      padding: 90px 0 70px;
+      padding: 80px 0 60px;
       text-align: center;
       position: relative;
     }
@@ -678,12 +697,12 @@
       display: flex;
       justify-content: center;
       gap: 20px;
-      margin-top: 32px;
+      margin-top: 30px;
     }
 
     .social-card {
-      width: 68px;
-      height: 68px;
+      width: 66px;
+      height: 66px;
       background: #1f1b18;
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
@@ -702,276 +721,386 @@
     }
 
     .social-card svg {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
     }
 
     /* Footer */
     footer {
-      padding: 50px 0 36px;
+      padding: 40px 24px 48px;
       border-top: 1px solid var(--border-subtle);
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       color: var(--text-secondary);
+      line-height: 1.8;
     }
 
     footer strong {
       color: var(--text-primary);
       display: block;
-      letter-spacing: 1px;
-      margin-bottom: 4px;
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
     }
 
-    /* Responsive Mobile */
+    /* ==========================================
+       PENYESUAIAN KHUSUS TAMPILAN HP (MOBILE)
+       ========================================== */
     @media (max-width: 768px) {
-      .watermark-logo {
-        width: 240px;
+      .container {
+        padding: 0 20px;
       }
 
+      /* 5 Menu sejajar dalam 1 baris tanpa menumpuk */
+      header {
+        top: 12px;
+        padding: 0 8px;
+      }
+
+      nav {
+        padding: 5px 6px;
+        gap: 3px;
+        width: auto;
+        max-width: calc(100vw - 16px);
+      }
+
+      .nav-btn {
+        padding: 6px 9px;
+        font-size: 0.66rem;
+        letter-spacing: 0;
+      }
+
+      .watermark-logo {
+        width: 260px;
+      }
+
+      /* Hero Mobile */
+      .hero {
+        padding: 72px 0 56px;
+      }
+
+      .hero h1 {
+        font-size: 1.55rem;
+      }
+
+      .hero-sub {
+        font-size: 0.7rem;
+        letter-spacing: 2px;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        padding: 10px 20px;
+        font-size: 0.78rem;
+      }
+
+      /* About / Deskripsi Mobile (Font lebih kecil & tidak mentok) */
       .about-section {
         grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 36px 0 64px;
         text-align: center;
       }
 
       .about-photo {
-        max-width: 280px;
+        max-width: 240px;
+        height: 300px;
         margin: 0 auto;
       }
 
+      .about-text {
+        padding: 0 8px;
+      }
+
+      .about-text h2 {
+        font-size: 1.25rem;
+        margin-bottom: 14px;
+      }
+
       .about-text p {
+        font-size: 0.8rem;
+        line-height: 1.65;
         text-align: center;
       }
 
+      /* Section Header Mobile */
+      .section-header p {
+        font-size: 0.78rem;
+        padding: 0 8px;
+      }
+
+      /* Service Package Mobile */
       .package-row,
       .package-block.align-right .package-row {
         grid-template-columns: 1fr;
+        gap: 14px;
       }
 
       .package-block.align-right {
         align-items: flex-start;
       }
 
+      .benefit-card,
+      .price-card {
+        padding: 22px 20px;
+      }
+
+      .benefit-card li {
+        font-size: 0.82rem;
+      }
+
+      /* Portfolio Slideshow Mobile */
+      .portfolio-box {
+        padding: 22px 14px 20px;
+      }
+
       .portfolio-track {
         padding-right: 16%;
+        gap: 12px;
       }
 
       .portfolio-slide {
         flex: 0 0 84%;
-        height: 360px;
+        height: 340px;
+      }
+
+      .portfolio-caption {
+        padding: 12px 14px;
+        font-size: 0.74rem;
+      }
+
+      .slide-counter {
+        font-size: 0.68rem;
+        padding: 3px 8px;
+      }
+
+      .slide-arrow {
+        width: 34px;
+        height: 34px;
+        font-size: 1rem;
+      }
+    }
+
+    /* Layar HP Sangat Kecil (lebar < 360px) */
+    @media (max-width: 360px) {
+      .nav-btn {
+        padding: 5px 7px;
+        font-size: 0.6rem;
       }
     }
   </style>
 </head>
 <body>
-  <div class="ambient-light"></div>
+  <div class="page-wrapper">
+    <div class="ambient-light"></div>
 
-  <!-- Navigasi Utama -->
-  <header>
-    <nav>
-      <a href="#home" class="nav-btn active">Home</a>
-      <a href="#service" class="nav-btn" id="nav-service">Service</a>
-      <a href="#schedule" class="nav-btn">Schedule</a>
-      <a href="#portofolio" class="nav-btn">Portofolio</a>
-      <a href="#contact" class="nav-btn">Contact</a>
-    </nav>
-  </header>
+    <!-- Navigasi Utama -->
+    <header>
+      <nav>
+        <a href="#home" class="nav-btn active">Home</a>
+        <a href="#service" class="nav-btn" id="nav-service">Service</a>
+        <a href="#schedule" class="nav-btn">Schedule</a>
+        <a href="#portofolio" class="nav-btn">Portofolio</a>
+        <a href="#contact" class="nav-btn">Contact</a>
+      </nav>
+    </header>
 
-  <main>
-    <!-- HERO SECTION -->
-    <section id="home" class="hero container reveal">
-      <img src="Hoamm2.png" alt="" class="watermark-logo" style="top: -20px; left: -260px;" />
-      <div class="brand-tag">AZIZIVISUALS.</div>
-      <h1>EVERY MOMENT DESERVES<br />TO BE REMEMBERED.</h1>
-      <div class="hero-sub">WE SAVE YOUR STORY IN A FRAME</div>
-      <div class="hero-actions">
-        <a href="https://wa.me/message/XCKJQHP3XVEUC1" target="_blank" rel="noopener noreferrer" class="btn-primary">
-          Book via Whatsapp
-        </a>
-        <button type="button" class="btn-secondary" id="hero-service-btn">
-          View our Service
-        </button>
-      </div>
-    </section>
+    <main>
+      <!-- HERO SECTION -->
+      <section id="home" class="hero container reveal">
+        <img src="Hoamm2.png" alt="" class="watermark-logo" style="top: -20px; left: -240px;" />
+        <div class="brand-tag">AZIZIVISUALS.</div>
+        <h1>EVERY MOMENT DESERVES<br />TO BE REMEMBERED.</h1>
+        <div class="hero-sub">WE SAVE YOUR STORY IN A FRAME</div>
+        <div class="hero-actions">
+          <a href="https://wa.me/message/XCKJQHP3XVEUC1" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Book via Whatsapp
+          </a>
+          <button type="button" class="btn-secondary" id="hero-service-btn">
+            View our Service
+          </button>
+        </div>
+      </section>
 
-    <!-- ABOUT SECTION -->
-    <section class="about-section container reveal">
-      <div class="about-photo">
-        <img src="127220.jpg.jpeg" alt="Azizivisuals Photography" />
-      </div>
-      <div class="about-text">
-        <h2>CAPTURING MOMENTS,<br />CREATING MEMORIES.</h2>
-        <p>
-          Azizivisuals hadir untuk mengabadikan setiap detik berharga dalam hidupmu dengan sentuhan visual yang hangat, natural, dan penuh cerita. Kami percaya setiap ekspresi dan langkah pencapaian layak disimpan dalam bingkai terbaik.
-        </p>
-        <p>
-          Mulai dari momen kelulusan, sesi bersama pasangan, hingga kebersamaan keluarga dan sahabat, tim kami siap memberikan pengalaman pemotretan yang nyaman dengan hasil editing berkualitas tinggi.
-        </p>
-      </div>
-    </section>
+      <!-- ABOUT SECTION -->
+      <section class="about-section container reveal">
+        <div class="about-photo">
+          <img src="127220.jpg.jpeg" alt="Azizivisuals Photography" />
+        </div>
+        <div class="about-text">
+          <h2>CAPTURING MOMENTS,<br />CREATING MEMORIES.</h2>
+          <p>
+            Azizivisuals hadir untuk mengabadikan setiap detik berharga dalam hidupmu dengan sentuhan visual yang hangat, natural, dan penuh cerita. Kami percaya setiap ekspresi dan langkah pencapaian layak disimpan dalam bingkai terbaik.
+          </p>
+          <p>
+            Mulai dari momen kelulusan, sesi bersama pasangan, hingga kebersamaan keluarga dan sahabat, tim kami siap memberikan pengalaman pemotretan yang nyaman dengan hasil editing berkualitas tinggi.
+          </p>
+        </div>
+      </section>
 
-    <!-- OUR SERVICE SECTION -->
-    <section id="service" class="service-section container reveal">
-      <img src="Hoamm2.png" alt="" class="watermark-logo" style="bottom: 20px; right: -260px;" />
-      <div class="section-header">
-        <h2>OUR SERVICE</h2>
-        <p>Klik paket di bawah untuk memilih atau klik tombol untuk menampilkan daftar harga.</p>
-      </div>
+      <!-- OUR SERVICE SECTION -->
+      <section id="service" class="service-section container reveal">
+        <img src="Hoamm2.png" alt="" class="watermark-logo" style="bottom: 20px; right: -240px;" />
+        <div class="section-header">
+          <h2>OUR SERVICE</h2>
+          <p>Klik paket di bawah untuk memilih atau klik tombol untuk menampilkan daftar harga.</p>
+        </div>
 
-      <div class="service-toggle-hint">
-        <button type="button" class="service-master-btn" id="toggle-pricing-btn">
-          <span id="toggle-icon">▾</span> Sembunyikan / Tampilkan Opsi Harga
-        </button>
-      </div>
+        <div class="service-toggle-hint">
+          <button type="button" class="service-master-btn" id="toggle-pricing-btn">
+            <span id="toggle-icon">▾</span> Sembunyikan / Tampilkan Opsi Harga
+          </button>
+        </div>
 
-      <div class="pricing-wrapper" id="pricing-wrapper">
-        <!-- Paket 1: Solo Moment -->
-        <div class="package-block">
-          <div class="package-pill">Solo Moment</div>
-          <div class="package-row" onclick="selectPackage(this)">
-            <div class="benefit-card">
-              <h4>Benefit :</h4>
-              <ul>
-                <li>1 Photographer</li>
-                <li>1 Graduation</li>
-                <li>1 Hour Session Photo Session With Friend & Family</li>
-                <li>Flexible Location (Client's Choice)</li>
-                <li>Unlimited Shot & 15 Edited Photos</li>
-                <li>All Soft File Delivered via Google Drive</li>
-              </ul>
+        <div class="pricing-wrapper" id="pricing-wrapper">
+          <!-- Paket 1: Solo Moment -->
+          <div class="package-block">
+            <div class="package-pill">Solo Moment</div>
+            <div class="package-row" onclick="selectPackage(this)">
+              <div class="benefit-card">
+                <h4>Benefit :</h4>
+                <ul>
+                  <li>1 Photographer</li>
+                  <li>1 Graduation</li>
+                  <li>1 Hour Session Photo Session With Friend & Family</li>
+                  <li>Flexible Location (Client's Choice)</li>
+                  <li>Unlimited Shot & 15 Edited Photos</li>
+                  <li>All Soft File Delivered via Google Drive</li>
+                </ul>
+              </div>
+              <div class="price-card">
+                <div class="amount">200K</div>
+                <div class="book-hint">Klik untuk booking paket ini →</div>
+              </div>
             </div>
-            <div class="price-card">
-              <div class="amount">200K</div>
-              <div class="book-hint">Klik untuk booking paket ini →</div>
+          </div>
+
+          <!-- Paket 2: Couple Moment -->
+          <div class="package-block align-right">
+            <div class="package-pill">Couple Moment</div>
+            <div class="package-row" onclick="selectPackage(this)">
+              <div class="price-card">
+                <div class="amount">350K</div>
+                <div class="book-hint">Klik untuk booking paket ini →</div>
+              </div>
+              <div class="benefit-card">
+                <h4>Benefit :</h4>
+                <ul>
+                  <li>1 Photographer</li>
+                  <li>2 Graduations</li>
+                  <li>1 Hour Session Photo Session With Friend & Family</li>
+                  <li>Flexible Location (Client's Choice)</li>
+                  <li>Unlimited Shot & 20 Edited Photos</li>
+                  <li>All Soft File Delivered via Google Drive</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paket 3: Group Moment -->
+          <div class="package-block">
+            <div class="package-pill">Group Moment</div>
+            <div class="package-row" onclick="selectPackage(this)">
+              <div class="benefit-card">
+                <h4>Benefit :</h4>
+                <ul>
+                  <li>1 Photographer</li>
+                  <li>3+ Graduations</li>
+                  <li>1 Hour Session Photo Session With Friend & Family</li>
+                  <li>Flexible Location (Client's Choice)</li>
+                  <li>Unlimited Shot & 30 Edited Photos</li>
+                  <li>All Soft File Delivered via Google Drive</li>
+                </ul>
+              </div>
+              <div class="price-card">
+                <div class="amount">550K</div>
+                <div class="book-hint">Klik untuk booking paket ini →</div>
+              </div>
             </div>
           </div>
         </div>
+      </section>
 
-        <!-- Paket 2: Couple Moment -->
-        <div class="package-block align-right">
-          <div class="package-pill">Couple Moment</div>
-          <div class="package-row" onclick="selectPackage(this)">
-            <div class="price-card">
-              <div class="amount">350K</div>
-              <div class="book-hint">Klik untuk booking paket ini →</div>
+      <!-- CHECK AVAILABILITY SECTION -->
+      <section id="schedule" class="schedule-section container reveal">
+        <div class="section-header">
+          <h2>CHECK AVAILABILITY!</h2>
+          <p>Semua jadwal tersedia setiap hari. Pilih tanggal yang kamu inginkan atau hubungi kontak kami untuk konfirmasi jam pemotretan.</p>
+        </div>
+
+        <div class="calendar-box">
+          <div class="calendar-inner">
+            <div class="calendar-header">
+              <h3 id="calendar-month-label">Desember 2026</h3>
+              <div class="cal-nav">
+                <button type="button" id="prev-month" aria-label="Bulan sebelumnya">&lt;</button>
+                <button type="button" id="next-month" aria-label="Bulan berikutnya">&gt;</button>
+              </div>
             </div>
-            <div class="benefit-card">
-              <h4>Benefit :</h4>
-              <ul>
-                <li>1 Photographer</li>
-                <li>2 Graduations</li>
-                <li>1 Hour Session Photo Session With Friend & Family</li>
-                <li>Flexible Location (Client's Choice)</li>
-                <li>Unlimited Shot & 20 Edited Photos</li>
-                <li>All Soft File Delivered via Google Drive</li>
-              </ul>
-            </div>
+            <div class="calendar-grid" id="calendar-grid"></div>
+          </div>
+          <div class="calendar-status" id="calendar-status">
+            Jadwal terbuka setiap hari — silakan klik tanggal pilihanmu atau <a href="#contact">hubungi kontak kami di bawah</a>.
           </div>
         </div>
+      </section>
 
-        <!-- Paket 3: Group Moment -->
-        <div class="package-block">
-          <div class="package-pill">Group Moment</div>
-          <div class="package-row" onclick="selectPackage(this)">
-            <div class="benefit-card">
-              <h4>Benefit :</h4>
-              <ul>
-                <li>1 Photographer</li>
-                <li>3+ Graduations</li>
-                <li>1 Hour Session Photo Session With Friend & Family</li>
-                <li>Flexible Location (Client's Choice)</li>
-                <li>Unlimited Shot & 30 Edited Photos</li>
-                <li>All Soft File Delivered via Google Drive</li>
-              </ul>
-            </div>
-            <div class="price-card">
-              <div class="amount">550K</div>
-              <div class="book-hint">Klik untuk booking paket ini →</div>
-            </div>
+      <!-- OUR PORTOFOLIO SECTION (SLIDESHOW) -->
+      <section id="portofolio" class="portfolio-section container reveal">
+        <div class="section-header">
+          <h2>OUR PORTOFOLIO</h2>
+          <p>Geser ke samping untuk melihat hasil karya terbaik yang telah kami abadikan di berbagai momen spesial.</p>
+        </div>
+
+        <div class="portfolio-box">
+          <div class="portfolio-tabs">
+            <button type="button" class="tab-btn active" data-category="graduation">Graduation</button>
+            <button type="button" class="tab-btn" data-category="other">Other</button>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- CHECK AVAILABILITY SECTION -->
-    <section id="schedule" class="schedule-section container reveal">
-      <div class="section-header">
-        <h2>CHECK AVAILABILITY!</h2>
-        <p>Semua jadwal tersedia setiap hari. Pilih tanggal yang kamu inginkan atau hubungi kontak kami untuk konfirmasi jam pemotretan.</p>
-      </div>
-
-      <div class="calendar-box">
-        <div class="calendar-inner">
-          <div class="calendar-header">
-            <h3 id="calendar-month-label">November 2026</h3>
-            <div class="cal-nav">
-              <button type="button" id="prev-month" aria-label="Bulan sebelumnya">&lt;</button>
-              <button type="button" id="next-month" aria-label="Bulan berikutnya">&gt;</button>
+          <div class="slideshow-wrapper">
+            <button type="button" class="slide-arrow prev" id="slide-prev" aria-label="Foto sebelumnya">&#10094;</button>
+            <div class="portfolio-track" id="portfolio-track">
+              <!-- Slide diisi otomatis oleh JavaScript -->
             </div>
+            <button type="button" class="slide-arrow next" id="slide-next" aria-label="Foto berikutnya">&#10095;</button>
           </div>
-          <div class="calendar-grid" id="calendar-grid"></div>
+          <div class="slide-hint">← Geser atau klik panah untuk melihat foto berikutnya →</div>
         </div>
-        <div class="calendar-status" id="calendar-status">
-          Jadwal terbuka setiap hari — silakan klik tanggal pilihanmu atau <a href="#contact">hubungi kontak kami di bawah</a>.
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- OUR PORTOFOLIO SECTION (SLIDESHOW) -->
-    <section id="portofolio" class="portfolio-section container reveal">
-      <div class="section-header">
-        <h2>OUR PORTOFOLIO</h2>
-        <p>Geser ke samping untuk melihat hasil karya terbaik yang telah kami abadikan di berbagai momen spesial.</p>
-      </div>
-
-      <div class="portfolio-box">
-        <div class="portfolio-tabs">
-          <button type="button" class="tab-btn active" data-category="graduation">Graduation</button>
-          <button type="button" class="tab-btn" data-category="other">Other</button>
+      <!-- OUR CONTACT & PROFILE SECTION -->
+      <section id="contact" class="contact-section container reveal">
+        <img src="Hoamm2.png" alt="" class="watermark-logo" style="top: -60px; left: -240px;" />
+        <div class="section-header">
+          <h2>OUR CONTACT & PROFILE</h2>
+          <p>Hubungi kami langsung melalui Instagram atau WhatsApp untuk konsultasi konsep, lokasi, dan pemesanan jadwal.</p>
         </div>
 
-        <div class="slideshow-wrapper">
-          <button type="button" class="slide-arrow prev" id="slide-prev" aria-label="Foto sebelumnya">&#10094;</button>
-          <div class="portfolio-track" id="portfolio-track">
-            <!-- Slide diisi otomatis oleh JavaScript -->
-          </div>
-          <button type="button" class="slide-arrow next" id="slide-next" aria-label="Foto berikutnya">&#10095;</button>
+        <div class="social-links">
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/azizivisuals" target="_blank" rel="noopener noreferrer" class="social-card" aria-label="Instagram Azizivisuals">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+
+          <!-- WhatsApp -->
+          <a href="https://wa.me/message/XCKJQHP3XVEUC1" target="_blank" rel="noopener noreferrer" class="social-card" aria-label="WhatsApp Azizivisuals">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+          </a>
         </div>
-        <div class="slide-hint">← Geser atau klik panah untuk melihat foto berikutnya →</div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-    <!-- OUR CONTACT & PROFILE SECTION -->
-    <section id="contact" class="contact-section container reveal">
-      <img src="Hoamm2.png" alt="" class="watermark-logo" style="top: -10px; left: -260px;" />
-      <div class="section-header">
-        <h2>OUR CONTACT & PROFILE</h2>
-        <p>Hubungi kami langsung melalui Instagram atau WhatsApp untuk konsultasi konsep, lokasi, dan pemesanan jadwal.</p>
-      </div>
-
-      <div class="social-links">
-        <!-- Instagram -->
-        <a href="https://www.instagram.com/azizivisuals" target="_blank" rel="noopener noreferrer" class="social-card" aria-label="Instagram Azizivisuals">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-          </svg>
-        </a>
-
-        <!-- WhatsApp -->
-        <a href="https://wa.me/message/XCKJQHP3XVEUC1" target="_blank" rel="noopener noreferrer" class="social-card" aria-label="WhatsApp Azizivisuals">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-          </svg>
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="container">
-    <strong>AZIZIVISUALS PHOTOGRAPHY</strong>
-    Capturing Moments, Creating Memories.<br />
-    © 2026 Azizivisuals Photography. All rights reserved.
-  </footer>
+    <footer class="container">
+      <strong>AZIZIVISUALS PHOTOGRAPHY</strong>
+      Capturing Moments, Creating Memories.<br />
+      © 2026 Azizivisuals Photography. All rights reserved.
+    </footer>
+  </div>
 
   <script>
     // Link WhatsApp resmi AZIZIVISUALS
@@ -1004,10 +1133,10 @@
 
     // Kalender Interaktif (Semua Tanggal Tersedia Setiap Hari)
     const months = [
-      { name: "November 2026", days: 30 },
       { name: "Desember 2026", days: 31 },
       { name: "Januari 2027", days: 31 },
-      { name: "Februari 2027", days: 28 }
+      { name: "Februari 2027", days: 28 },
+      { name: "Maret 2027", days: 31 }
     ];
     let currentMonthIndex = 0;
 
@@ -1084,7 +1213,7 @@
             <div class="portfolio-slide">
               <img src="${item.img}" alt="${item.title}" loading="lazy" />
               <div class="portfolio-caption">
-                <span>${item.title}</span>
+                <span class="caption-title">${item.title}</span>
                 <span class="slide-counter">${idx + 1} / ${items.length}</span>
               </div>
             </div>
@@ -1097,13 +1226,13 @@
     }
 
     slidePrevBtn.addEventListener("click", () => {
-      const slideWidth = portfolioTrack.querySelector(".portfolio-slide")?.offsetWidth || 400;
-      portfolioTrack.scrollBy({ left: -(slideWidth + 18), behavior: "smooth" });
+      const slideWidth = portfolioTrack.querySelector(".portfolio-slide")?.offsetWidth || 300;
+      portfolioTrack.scrollBy({ left: -(slideWidth + 12), behavior: "smooth" });
     });
 
     slideNextBtn.addEventListener("click", () => {
-      const slideWidth = portfolioTrack.querySelector(".portfolio-slide")?.offsetWidth || 400;
-      portfolioTrack.scrollBy({ left: slideWidth + 18, behavior: "smooth" });
+      const slideWidth = portfolioTrack.querySelector(".portfolio-slide")?.offsetWidth || 300;
+      portfolioTrack.scrollBy({ left: slideWidth + 12, behavior: "smooth" });
     });
 
     tabButtons.forEach(btn => {

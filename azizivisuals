@@ -36,7 +36,7 @@
       position: relative;
     }
 
-    /* Efek Sorotan Cahaya Diagonal seperti pada Desain */
+    /* Efek Sorotan Cahaya Diagonal */
     .ambient-light {
       position: fixed;
       top: -20%;
@@ -51,10 +51,10 @@
     /* Watermark Logo Latar Belakang */
     .watermark-logo {
       position: absolute;
-      width: 340px;
+      width: 360px;
       height: auto;
-      opacity: 0.05;
-      filter: grayscale(100%);
+      opacity: 0.06;
+      mix-blend-mode: screen;
       user-select: none;
       pointer-events: none;
       z-index: 0;
@@ -269,7 +269,7 @@
     .section-header p {
       font-size: 0.85rem;
       color: var(--text-secondary);
-      max-width: 540px;
+      max-width: 560px;
       margin: 0 auto;
     }
 
@@ -493,18 +493,12 @@
       cursor: pointer;
       border: 1px solid transparent;
       transition: var(--transition-smooth);
+      position: relative;
     }
 
     .cal-day:hover {
       background: var(--accent-taupe);
       transform: scale(1.05);
-    }
-
-    .cal-day.booked {
-      background: #191614;
-      color: #57534e;
-      text-decoration: line-through;
-      cursor: not-allowed;
     }
 
     .cal-day.selected {
@@ -514,14 +508,20 @@
     }
 
     .calendar-status {
-      margin-top: 16px;
+      margin-top: 18px;
       text-align: center;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       color: var(--text-secondary);
-      min-height: 22px;
+      line-height: 1.6;
     }
 
-    /* PORTFOLIO SECTION */
+    .calendar-status a {
+      color: #e7d7c9;
+      font-weight: 500;
+      text-decoration: underline;
+    }
+
+    /* PORTFOLIO SECTION (SLIDESHOW DENGAN PREVIEW KANAN) */
     .portfolio-section {
       padding: 80px 0;
     }
@@ -530,16 +530,17 @@
       background: #1c1815;
       border: 1px solid var(--border-subtle);
       border-radius: 22px;
-      padding: 32px 26px;
+      padding: 32px 24px 28px;
       max-width: 780px;
       margin: 0 auto;
+      position: relative;
     }
 
     .portfolio-tabs {
       display: flex;
       justify-content: center;
       gap: 12px;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     .tab-btn {
@@ -559,38 +560,48 @@
       color: #fff;
     }
 
-    .portfolio-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      transition: opacity 0.3s ease;
+    .slideshow-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
     }
 
-    .portfolio-item {
+    /* Track horizontal dengan peek preview di sebelah kanan */
+    .portfolio-track {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 4px 18% 12px 4px;
+      scrollbar-width: none; /* Firefox */
+      -ms-overflow-style: none; /* IE/Edge */
+      width: 100%;
+    }
+
+    .portfolio-track::-webkit-scrollbar {
+      display: none; /* Chrome/Safari */
+    }
+
+    .portfolio-slide {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
       background: #23201e;
-      border-radius: 14px;
-      height: 310px;
+      border-radius: 16px;
+      height: 440px;
       overflow: hidden;
       position: relative;
-      cursor: pointer;
-      transition: var(--transition-smooth);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      transition: transform 0.35s ease, opacity 0.35s ease;
     }
 
-    .portfolio-item img {
+    .portfolio-slide img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center 20%;
-      transition: transform 0.5s ease;
-    }
-
-    .portfolio-item:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5);
-    }
-
-    .portfolio-item:hover img {
-      transform: scale(1.06);
+      display: block;
     }
 
     .portfolio-caption {
@@ -598,16 +609,62 @@
       bottom: 0;
       left: 0;
       right: 0;
-      padding: 14px;
-      background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+      padding: 18px 20px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
       color: #fff;
-      font-size: 0.78rem;
-      opacity: 0;
-      transition: opacity 0.3s ease;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    .portfolio-item:hover .portfolio-caption {
-      opacity: 1;
+    .slide-counter {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      background: rgba(0, 0, 0, 0.55);
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    /* Tombol Geser Kiri & Kanan */
+    .slide-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(24, 21, 19, 0.88);
+      color: #fff;
+      border: 1px solid var(--accent-taupe);
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-smooth);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+    }
+
+    .slide-arrow:hover {
+      background: var(--accent-taupe);
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .slide-arrow.prev {
+      left: 10px;
+    }
+
+    .slide-arrow.next {
+      right: 10px;
+    }
+
+    .slide-hint {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-top: 10px;
     }
 
     /* CONTACT SECTION */
@@ -667,7 +724,7 @@
     /* Responsive Mobile */
     @media (max-width: 768px) {
       .watermark-logo {
-        width: 220px;
+        width: 240px;
       }
 
       .about-section {
@@ -693,13 +750,13 @@
         align-items: flex-start;
       }
 
-      .portfolio-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
+      .portfolio-track {
+        padding-right: 16%;
       }
 
-      .portfolio-item {
-        height: 240px;
+      .portfolio-slide {
+        flex: 0 0 84%;
+        height: 360px;
       }
     }
   </style>
@@ -721,8 +778,7 @@
   <main>
     <!-- HERO SECTION -->
     <section id="home" class="hero container reveal">
-      <!-- Watermark Logo Azizvisuals -->
-      <img src="logo-av.png" alt="" class="watermark-logo" style="top: 10px; left: -50px;" />
+      <img src="Hoamm2.png" alt="" class="watermark-logo" style="top: -10px; left: -60px;" />
       <div class="brand-tag">AZIZVISUALS.</div>
       <h1>EVERY MOMENT DESERVES<br />TO BE REMEMBERED.</h1>
       <div class="hero-sub">WE SAVE YOUR STORY IN A FRAME</div>
@@ -754,8 +810,7 @@
 
     <!-- OUR SERVICE SECTION -->
     <section id="service" class="service-section container reveal">
-      <!-- Watermark Logo Azizvisuals -->
-      <img src="logo-av.png" alt="" class="watermark-logo" style="bottom: 60px; right: -40px;" />
+      <img src="Hoamm2.png" alt="" class="watermark-logo" style="bottom: 40px; right: -40px;" />
       <div class="section-header">
         <h2>OUR SERVICE</h2>
         <p>Klik paket di bawah untuk memilih atau klik tombol untuk menyembunyikan/menampilkan daftar harga.</p>
@@ -840,7 +895,7 @@
     <section id="schedule" class="schedule-section container reveal">
       <div class="section-header">
         <h2>CHECK AVAILABILITY!</h2>
-        <p>Pilih tanggal yang kamu inginkan pada kalender di bawah untuk mengecek ketersediaan slot pemotretan.</p>
+        <p>Semua jadwal tersedia setiap hari. Pilih tanggal yang kamu inginkan atau hubungi kontak kami untuk konfirmasi jam pemotretan.</p>
       </div>
 
       <div class="calendar-box">
@@ -855,16 +910,16 @@
           <div class="calendar-grid" id="calendar-grid"></div>
         </div>
         <div class="calendar-status" id="calendar-status">
-          Klik salah satu tanggal untuk melihat status slot.
+          Jadwal terbuka setiap hari — silakan klik tanggal pilihanmu atau <a href="#contact">hubungi kontak kami di bawah</a>.
         </div>
       </div>
     </section>
 
-    <!-- OUR PORTOFOLIO SECTION -->
+    <!-- OUR PORTOFOLIO SECTION (SLIDESHOW) -->
     <section id="portofolio" class="portfolio-section container reveal">
       <div class="section-header">
         <h2>OUR PORTOFOLIO</h2>
-        <p>Beberapa hasil karya terbaik yang telah kami abadikan bersama klien di berbagai momen spesial.</p>
+        <p>Geser ke samping untuk melihat hasil karya terbaik yang telah kami abadikan di berbagai momen spesial.</p>
       </div>
 
       <div class="portfolio-box">
@@ -873,16 +928,20 @@
           <button type="button" class="tab-btn" data-category="other">Other</button>
         </div>
 
-        <div class="portfolio-grid" id="portfolio-grid">
-          <!-- Item diisi otomatis oleh JavaScript -->
+        <div class="slideshow-wrapper">
+          <button type="button" class="slide-arrow prev" id="slide-prev" aria-label="Foto sebelumnya">&#10094;</button>
+          <div class="portfolio-track" id="portfolio-track">
+            <!-- Slide diisi otomatis oleh JavaScript -->
+          </div>
+          <button type="button" class="slide-arrow next" id="slide-next" aria-label="Foto berikutnya">&#10095;</button>
         </div>
+        <div class="slide-hint">← Geser atau klik panah untuk melihat foto berikutnya →</div>
       </div>
     </section>
 
     <!-- OUR CONTACT & PROFILE SECTION -->
     <section id="contact" class="contact-section container reveal">
-      <!-- Watermark Logo Azizvisuals -->
-      <img src="logo-av.png" alt="" class="watermark-logo" style="top: 10px; left: -40px;" />
+      <img src="Hoamm2.png" alt="" class="watermark-logo" style="top: 0px; left: -50px;" />
       <div class="section-header">
         <h2>OUR CONTACT & PROFILE</h2>
         <p>Hubungi kami langsung melalui Instagram atau WhatsApp untuk konsultasi konsep, lokasi, dan pemesanan jadwal.</p>
@@ -918,7 +977,7 @@
     // Link WhatsApp resmi AZIZVISUALS
     const WHATSAPP_URL = "https://wa.me/message/XCKJQHP3XVEUC1";
 
-    // Kontrol Buka/Tutup Section Our Service saat tombol Service / View our Service ditekan
+    // Kontrol Buka/Tutup Section Our Service
     const pricingWrapper = document.getElementById("pricing-wrapper");
     const togglePricingBtn = document.getElementById("toggle-pricing-btn");
     const navServiceBtn = document.getElementById("nav-service");
@@ -937,17 +996,18 @@
       pricingWrapper.classList.toggle("collapsed");
     });
 
-    // Klik kartu paket untuk memilih & langsung arahkan ke WhatsApp
     function selectPackage(element) {
       document.querySelectorAll(".package-row").forEach(row => row.classList.remove("selected"));
       element.classList.add("selected");
       window.open(WHATSAPP_URL, "_blank", "noopener,noreferrer");
     }
 
-    // Kalender Interaktif (Check Availability)
+    // Kalender Interaktif (Semua Tanggal Tersedia Setiap Hari)
     const months = [
-      { name: "November 2026", days: 30, booked: [4, 11, 18, 25] },
-      { name: "Desember 2026", days: 31, booked: [2, 9, 15, 24] }
+      { name: "November 2026", days: 30 },
+      { name: "Desember 2026", days: 31 },
+      { name: "Januari 2027", days: 31 },
+      { name: "Februari 2027", days: 28 }
     ];
     let currentMonthIndex = 0;
 
@@ -964,18 +1024,15 @@
         const dayBtn = document.createElement("div");
         dayBtn.className = "cal-day";
         dayBtn.textContent = d;
+        dayBtn.title = "Tersedia";
 
-        if (month.booked.includes(d)) {
-          dayBtn.classList.add("booked");
-          dayBtn.title = "Slot penuh";
-        } else {
-          dayBtn.addEventListener("click", () => {
-            document.querySelectorAll(".cal-day").forEach(el => el.classList.remove("selected"));
-            dayBtn.classList.add("selected");
-            const dateStr = `${d} ${month.name}`;
-            calendarStatus.innerHTML = `Tanggal <strong>${dateStr}</strong> tersedia! <a href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer" style="color:#d6c3b3; text-decoration:underline; margin-left:6px;">Booking tanggal ini via WA →</a>`;
-          });
-        }
+        dayBtn.addEventListener("click", () => {
+          document.querySelectorAll(".cal-day").forEach(el => el.classList.remove("selected"));
+          dayBtn.classList.add("selected");
+          const dateStr = `${d} ${month.name}`;
+          calendarStatus.innerHTML = `Jadwal <strong>${dateStr}</strong> tersedia! Silakan <a href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer">hubungi WhatsApp kami</a> atau <a href="#contact">lihat bagian Contact</a> untuk reservasi jam.`;
+        });
+
         calendarGrid.appendChild(dayBtn);
       }
     }
@@ -992,7 +1049,7 @@
 
     renderCalendar();
 
-    // Filter Portofolio (Graduation & Other)
+    // Portofolio Slideshow (1 Foto Utama + Preview Kanan)
     const portfolioData = {
       graduation: [
         { img: "127227.jpg.jpeg", title: "Universitas Brawijaya Graduation" },
@@ -1012,25 +1069,42 @@
       ]
     };
 
-    const portfolioGrid = document.getElementById("portfolio-grid");
+    const portfolioTrack = document.getElementById("portfolio-track");
     const tabButtons = document.querySelectorAll(".tab-btn");
+    const slidePrevBtn = document.getElementById("slide-prev");
+    const slideNextBtn = document.getElementById("slide-next");
 
     function renderPortfolio(category) {
-      portfolioGrid.style.opacity = "0";
+      const items = portfolioData[category];
+      portfolioTrack.style.opacity = "0";
       setTimeout(() => {
-        portfolioGrid.innerHTML = portfolioData[category]
+        portfolioTrack.innerHTML = items
           .map(
-            item => `
-            <div class="portfolio-item">
+            (item, idx) => `
+            <div class="portfolio-slide">
               <img src="${item.img}" alt="${item.title}" loading="lazy" />
-              <div class="portfolio-caption">${item.title}</div>
+              <div class="portfolio-caption">
+                <span>${item.title}</span>
+                <span class="slide-counter">${idx + 1} / ${items.length}</span>
+              </div>
             </div>
           `
           )
           .join("");
-        portfolioGrid.style.opacity = "1";
-      }, 200);
+        portfolioTrack.scrollLeft = 0;
+        portfolioTrack.style.opacity = "1";
+      }, 180);
     }
+
+    slidePrevBtn.addEventListener("click", () => {
+      const slideWidth = portfolioTrack.querySelector(".portfolio-slide")?.offsetWidth || 400;
+      portfolioTrack.scrollBy({ left: -(slideWidth + 18), behavior: "smooth" });
+    });
+
+    slideNextBtn.addEventListener("click", () => {
+      const slideWidth = portfolioTrack.querySelector(".portfolio-slide")?.offsetWidth || 400;
+      portfolioTrack.scrollBy({ left: slideWidth + 18, behavior: "smooth" });
+    });
 
     tabButtons.forEach(btn => {
       btn.addEventListener("click", () => {

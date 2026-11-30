@@ -48,13 +48,13 @@
       z-index: 0;
     }
 
-    /* Watermark Monogram Latar Belakang */
-    .watermark {
+    /* Watermark Logo Latar Belakang */
+    .watermark-logo {
       position: absolute;
-      font-size: 18rem;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.025);
-      letter-spacing: -15px;
+      width: 340px;
+      height: auto;
+      opacity: 0.05;
+      filter: grayscale(100%);
       user-select: none;
       pointer-events: none;
       z-index: 0;
@@ -302,7 +302,6 @@
       background: var(--accent-taupe);
     }
 
-    /* Container Opsi Harga yang muncul saat Service ditekan */
     .pricing-wrapper {
       display: flex;
       flex-direction: column;
@@ -667,6 +666,10 @@
 
     /* Responsive Mobile */
     @media (max-width: 768px) {
+      .watermark-logo {
+        width: 220px;
+      }
+
       .about-section {
         grid-template-columns: 1fr;
         text-align: center;
@@ -718,7 +721,8 @@
   <main>
     <!-- HERO SECTION -->
     <section id="home" class="hero container reveal">
-      <div class="watermark" style="top: -20px; left: -60px;">AV</div>
+      <!-- Watermark Logo Azizvisuals -->
+      <img src="logo-av.png" alt="" class="watermark-logo" style="top: 10px; left: -50px;" />
       <div class="brand-tag">AZIZVISUALS.</div>
       <h1>EVERY MOMENT DESERVES<br />TO BE REMEMBERED.</h1>
       <div class="hero-sub">WE SAVE YOUR STORY IN A FRAME</div>
@@ -750,7 +754,8 @@
 
     <!-- OUR SERVICE SECTION -->
     <section id="service" class="service-section container reveal">
-      <div class="watermark" style="bottom: 40px; right: -40px;">AV</div>
+      <!-- Watermark Logo Azizvisuals -->
+      <img src="logo-av.png" alt="" class="watermark-logo" style="bottom: 60px; right: -40px;" />
       <div class="section-header">
         <h2>OUR SERVICE</h2>
         <p>Klik paket di bawah untuk memilih atau klik tombol untuk menyembunyikan/menampilkan daftar harga.</p>
@@ -798,7 +803,7 @@
               <ul>
                 <li>1 Photographer</li>
                 <li>2 Costumes</li>
-                <li>1.5 Hour Session Photo Session With Friend & Family</li>
+                <li>1 Hour Session Photo Session With Friend & Family</li>
                 <li>Flexible Location (Client's Choice)</li>
                 <li>Unlimited Shot & 25 Edited Photos</li>
                 <li>All Soft File Delivered via Google Drive</li>
@@ -816,7 +821,7 @@
               <ul>
                 <li>1 Photographer</li>
                 <li>1-2 Costumes</li>
-                <li>2 Hour Session Photo Session With Friend & Family</li>
+                <li>1 Hour Session Photo Session With Friend & Family</li>
                 <li>Flexible Location (Client's Choice)</li>
                 <li>Unlimited Shot & 40 Edited Photos</li>
                 <li>All Soft File Delivered via Google Drive</li>
@@ -876,7 +881,8 @@
 
     <!-- OUR CONTACT & PROFILE SECTION -->
     <section id="contact" class="contact-section container reveal">
-      <div class="watermark" style="top: 10px; left: -40px;">AV</div>
+      <!-- Watermark Logo Azizvisuals -->
+      <img src="logo-av.png" alt="" class="watermark-logo" style="top: 10px; left: -40px;" />
       <div class="section-header">
         <h2>OUR CONTACT & PROFILE</h2>
         <p>Hubungi kami langsung melalui Instagram atau WhatsApp untuk konsultasi konsep, lokasi, dan pemesanan jadwal.</p>
@@ -989,56 +995,20 @@
     // Filter Portofolio (Graduation & Other)
     const portfolioData = {
       graduation: [
-        {
-          img: "127227.jpg.jpeg",
-          title: "Universitas Brawijaya Graduation"
-        },
-        {
-          img: "127229.jpg.jpeg",
-          title: "Campus Garden Session"
-        },
-        {
-          img: "127242.jpg.jpeg",
-          title: "Family Graduation Moment"
-        },
-        {
-          img: "108300.jpg.jpeg",
-          title: "Minimalist Architecture Portrait"
-        },
-        {
-          img: "1789890339988.jpg",
-          title: "Candid Graduation Expression"
-        },
-        {
-          img: "1789893504463.jpg",
-          title: "Outdoor Campus Portrait"
-        },
-        {
-          img: "1789905514016.jpg",
-          title: "Golden Hour Graduation"
-        },
-        {
-          img: "1789905687148.jpg",
-          title: "Natural Greenery Frame"
-        },
-        {
-          img: "1789905904902.jpg",
-          title: "Indoor Staircase Session"
-        }
+        { img: "127227.jpg.jpeg", title: "Universitas Brawijaya Graduation" },
+        { img: "127229.jpg.jpeg", title: "Campus Garden Session" },
+        { img: "127242.jpg.jpeg", title: "Family Graduation Moment" },
+        { img: "108300.jpg.jpeg", title: "Minimalist Architecture Portrait" },
+        { img: "1789890339988.jpg", title: "Candid Graduation Expression" },
+        { img: "1789893504463.jpg", title: "Outdoor Campus Portrait" },
+        { img: "1789905514016.jpg", title: "Golden Hour Graduation" },
+        { img: "1789905687148.jpg", title: "Natural Greenery Frame" },
+        { img: "1789905904902.jpg", title: "Indoor Staircase Session" }
       ],
       other: [
-        {
-          img: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80",
-          title: "Couple Warm Tone Session"
-        },
-        {
-          img: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80",
-          title: "Personal Branding Portrait"
-        },
-        {
-          img: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=600&q=80",
-          title: "Group & Bestie Moments"
-        }
+        { img: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80", title: "Couple Warm Tone Session" },
+        { img: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80", title: "Personal Branding Portrait" },
+        { img: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=600&q=80", title: "Group & Bestie Moments" }
       ]
     };
 
